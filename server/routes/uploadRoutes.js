@@ -55,8 +55,7 @@ router.post("/upload", upload.single("model"), (req, res) => {
     });
   }
 
-  const fileUrl = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
-
+  const fileUrl = `https://${req.get("host")}/uploads/${req.file.filename}`;
   res.status(201).json({
     success: true,
     message: "3D model uploaded successfully!",
