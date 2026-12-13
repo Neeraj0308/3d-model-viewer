@@ -1,0 +1,375 @@
+
+/* Main application */
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #14213b 0%, transparent 45%),
+    #080d18;
+}
+
+/* Navigation */
+
+.navbar {
+  height: 76px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(12, 19, 34, 0.85);
+  border-bottom: 1px solid #202c42;
+  backdrop-filter: blur(16px);
+}
+
+.navbar h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar span {
+  color: #93a4bd;
+  font-size: 13px;
+  background: #17243a;
+  border: 1px solid #293b58;
+  padding: 8px 13px;
+  border-radius: 20px;
+}
+
+/* Main content */
+
+.main-content {
+  max-width: 1440px;
+  margin: auto;
+  padding: 42px 5%;
+}
+
+.viewer-heading {
+  margin-bottom: 25px;
+}
+
+.viewer-heading h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 9px;
+}
+
+.viewer-heading p {
+  color: #91a0b7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 3D Viewer */
+
+.viewer-wrapper {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  border: 1px solid #293850;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #111a2a;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+.viewer-container {
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Toolbar */
+
+.upload-toolbar {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Upload button */
+
+.upload-button {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: 1px solid #5595ff;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  box-shadow: 0 5px 20px rgba(37, 99, 235, 0.2);
+}
+
+.upload-button:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.upload-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Model name */
+
+.model-name {
+  color: #d5e0f0;
+  font-size: 13px;
+  padding: 10px 13px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #34445d;
+  border-radius: 9px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Background color picker */
+
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dce6f5;
+  font-size: 13px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #34445d;
+  padding: 7px 11px;
+  border-radius: 9px;
+}
+
+.color-control input {
+  width: 32px;
+  height: 27px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Wireframe button */
+
+.wireframe-button {
+  padding: 11px 15px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #dce6f5;
+  border: 1px solid #34445d;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.wireframe-button:hover {
+  background: #263650;
+  border-color: #4b6388;
+}
+
+.wireframe-button.active {
+  background: #1d4ed8;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.wireframe-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading and error messages */
+
+.viewer-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  color: white;
+  background: rgba(8, 13, 24, 0.85);
+  border: 1px solid #34445d;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.viewer-message.error {
+  color: #fca5a5;
+  border-color: #7f3038;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .navbar h2 {
+    font-size: 17px;
+  }
+
+  .main-content {
+    padding: 30px 16px;
+  }
+
+  .viewer-heading h1 {
+    font-size: 24px;
+  }
+
+  .viewer-wrapper {
+    height: 550px;
+  }
+
+  .upload-toolbar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .upload-button {
+    padding: 10px 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar span {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  .viewer-wrapper {
+    height: 500px;
+  }
+
+  .upload-toolbar {
+    gap: 7px;
+  }
+
+  .model-name {
+    max-width: 125px;
+  }
+
+  .color-control,
+  .wireframe-button {
+    font-size: 11px;
+  }
+}
+
+/* Upload progress */
+
+.upload-progress {
+  position: absolute;
+  top: 85px;
+  left: 18px;
+  z-index: 8;
+  width: min(320px, calc(100% - 36px));
+  padding: 14px;
+  background: rgba(12, 19, 34, 0.96);
+  border: 1px solid #34445d;
+  border-radius: 10px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #dce6f5;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: #263650;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  border-radius: 10px;
+  transition: width 0.2s ease;
+}
+
+/* Notifications */
+
+.notification {
+  position: absolute;
+  top: 85px;
+  right: 18px;
+  z-index: 9;
+  max-width: 350px;
+  padding: 13px 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #17243a;
+  border: 1px solid #34445d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.notification.success {
+  color: #86efac;
+  border-color: #166534;
+}
+
+.notification.error {
+  color: #fca5a5;
+  border-color: #991b1b;
+}
+.model-info-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  padding: 17px 20px;
+  margin-bottom: 16px;
+  background: #111c2e;
+  border: 1px solid #263650;
+  border-radius: 12px;
+}
+
+.model-info-panel > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.info-label {
+  color: #8da2bd;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.model-info-panel strong {
+  color: #f1f5f9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .model-info-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
