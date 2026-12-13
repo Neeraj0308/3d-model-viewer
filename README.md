@@ -4,7 +4,7 @@ A full-stack 3D Product Viewer application built using the MERN stack and Three.
 
 ## Live Demo
 
-- **Frontend:** [Add your Vercel URL here]
+- **Frontend:** https://3d-model-viewer-pwc7hr5vg-ayanpatel0308-gmailcoms-projects.vercel.app/
 - **Backend API:** https://threed-model-viewer-oqsp.onrender.com
 - **GitHub Repository:** https://github.com/Neeraj0308/3d-model-viewer
 
