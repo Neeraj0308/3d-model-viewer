@@ -14,7 +14,26 @@ const app = express();
 // Middleware
 app.use(
   cors({
-    origin: ["http://localhost:5173", process.env.CLIENT_URL].filter(Boolean),
+    origin: (origin, callback) => {
+      const configuredOrigins = (process.env.CLIENT_URL || "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      const allowedOrigins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://3d-model-viewer-sigma.vercel.app",
+        ...configuredOrigins,
+      ];
+
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error(`CORS blocked origin: ${origin}`));
+    },
   }),
 );
 
